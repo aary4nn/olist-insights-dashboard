@@ -1,0 +1,51 @@
+id,short_id,date,timestamp,state,city,category,value,status
+10a045cdf6a5650c21e9cfeb60384c16,10a045cd,2018-10-17,2018-10-17 17:30:18,SP,sorocaba,No items,89.71,canceled
+b059ee4de278302d550a3035c4cdb740,b059ee4d,2018-10-16,2018-10-16 20:16:02,PI,picos,No items,222.03,canceled
+a2ac6dad85cf8af5b0afb510a240fe8c,a2ac6dad,2018-10-03,2018-10-03 18:55:29,SP,registro,No items,197.55,canceled
+616fa7d4871b87832197b2a137a115d2,616fa7d4,2018-10-01,2018-10-01 15:30:09,RJ,pirai,No items,80.38,canceled
+392ed9afd714e3c74767d0c4d3e3f477,392ed9af,2018-09-29,2018-09-29 09:13:03,SP,guarulhos,No items,137.03,canceled
+869997fbe01f39d184956b5c6bccfdbe,869997fb,2018-09-26,2018-09-26 08:40:15,RJ,petropolis,No items,94.63,canceled
+5aac76cf7b07dd06fa4d50bf461d2f40,5aac76cf,2018-09-25,2018-09-25 11:59:18,MG,belo horizonte,No items,221.54,canceled
+ed3efbd3a87bea76c2812c66a0b32219,ed3efbd3,2018-09-20,2018-09-20 13:54:16,MG,santa luzia,No items,191.46,canceled
+bd35b677fd239386e9861d11ae98ab56,bd35b677,2018-09-17,2018-09-17 17:21:16,MG,belo horizonte,No items,84.58,canceled
+ea844c92cf978ea23321fa7fe5871761,ea844c92,2018-09-13,2018-09-13 09:56:12,SC,mafra,No items,414.04,canceled
+1ad22e16129698e1a3cc11e4350d2cb7,1ad22e16,2018-09-12,2018-09-12 15:32:16,MG,belo horizonte,No items,84.58,canceled
+87ae60ef8b08ae0e5f903cacb53a6904,87ae60ef,2018-09-11,2018-09-11 16:45:54,SP,taubate,No items,258.67,canceled
+21a00b08cbeb5716bbb66105e3dbd850,21a00b08,2018-09-10,2018-09-10 17:51:25,RJ,rio de janeiro,No items,51.17,canceled
+a89abace0dcc01eeb267a9660b5ac126,a89abace,2018-09-06,2018-09-06 18:45:47,SP,sao paulo,No items,107.13,canceled
+4d59cc2a2e7bb6c0a851725f5888a9b5,4d59cc2a,2018-09-06,2018-09-06 14:50:07,SP,santana de parnaiba,No items,69.46,canceled
+afb61112fb99b07fe17e591c68c0c84c,afb61112,2018-09-06,2018-09-06 10:48:12,SP,praia grande,No items,2266.61,canceled
+cfdfd7862e532c4ec1ed1c6a1b56d320,cfdfd786,2018-09-03,2018-09-03 18:45:34,SP,registro,No items,197.55,canceled
+0d3adebce4bebc1f80a7f36e9833f497,0d3adebc,2018-09-03,2018-09-03 18:40:50,RJ,petropolis,No items,94.63,canceled
+4637ca194b6387e2d538dc89b124b0ee,4637ca19,2018-09-03,2018-09-03 14:14:25,SP,sao paulo,No items,0.0,canceled
+54282e97f61c23b78330c15b154c867d,54282e97,2018-09-03,2018-09-03 09:06:57,SP,sao paulo,kitchen_dining_laundry_garden_furniture,166.46,shipped
+3a3cddda5a7c27851bd96c3313412840,3a3cddda,2018-08-31,2018-08-31 16:13:44,SP,santos,No items,63.89,canceled
+572c4bbf0f5f85a9b4a2c4fe0c7f04d5,572c4bbf,2018-08-30,2018-08-30 15:11:58,SP,santana de parnaiba,No items,69.46,canceled
+2663ce3526465b7ee9809428adabdc45,2663ce35,2018-08-30,2018-08-30 13:07:46,SP,presidente prudente,No items,71.61,canceled
+bb8edfe0742a6a0279b7dff848289568,bb8edfe0,2018-08-30,2018-08-30 10:24:34,SP,sao paulo,No items,72.98,canceled
+0a472c47d928bf4cd8b6a7a30345eeb7,0a472c47,2018-08-30,2018-08-30 10:14:00,SP,sumare,No items,490.99,canceled
+8d4c637f1accf7a88a4555f02741e606,8d4c637f,2018-08-29,2018-08-29 16:27:49,SP,campinas,No items,66.44,canceled
+35a972d7f8436f405b56e36add1a7140,35a972d7,2018-08-29,2018-08-29 15:00:37,SP,limeira,computers_accessories,93.75,delivered
+03ef5dedbe7492bdae72eec50764c43f,03ef5ded,2018-08-29,2018-08-29 14:52:00,SP,sao caetano do sul,party_supplies,33.23,delivered
+168626408cb32af0ffaf76711caae1dc,16862640,2018-08-29,2018-08-29 14:18:28,MG,paracatu,health_beauty,61.29,delivered
+0b223d92c27432930dfe407c6aea3041,0b223d92,2018-08-29,2018-08-29 14:18:23,PR,curitiba,kitchen_dining_laundry_garden_furniture,510.96,delivered
+52018484704db3661b98ce838612b507,52018484,2018-08-29,2018-08-29 12:25:59,SP,sao paulo,toys,73.1,delivered
+d03ca98f59480e7e76c71fa83ecd8fb6,d03ca98f,2018-08-29,2018-08-29 11:06:11,SP,salto,food,119.42,delivered
+d70442bc5e3cb7438da497cc6a210f80,d70442bc,2018-08-29,2018-08-29 10:22:35,SP,sao paulo,sports_leisure,14.29,delivered
+b102b42cde7719ae4b7c0163cf4d7dbe,b102b42c,2018-08-29,2018-08-29 10:15:27,SP,mogi das cruzes,No items,468.11,canceled
+912859fef5a0bd5059b6d48fa79d121a,912859fe,2018-08-29,2018-08-29 09:48:09,SP,sao bernardo do campo,watches_gifts,178.25,delivered
+fb393211459aac00af932cd7ab4fa2cc,fb393211,2018-08-29,2018-08-29 09:14:11,SP,hortolandia,watches_gifts,106.95,delivered
+bee12e8653a04e76786e8891cfb6330a,bee12e86,2018-08-29,2018-08-29 08:46:11,SP,sao jose dos campos,health_beauty,497.25,delivered
+65fdcb432cb9cfa970e3a3817b39040d,65fdcb43,2018-08-29,2018-08-29 08:44:38,MG,belo horizonte,No items,84.58,canceled
+c84d88553f9878bf2c7ecda2eb211ece,c84d8855,2018-08-29,2018-08-29 08:25:34,SP,sao paulo,health_beauty,74.21,delivered
+4c867c2aac81653679eff07e922441a0,4c867c2a,2018-08-28,2018-08-28 22:51:54,SP,sao paulo,consoles_games,38.36,delivered
+e7c290bfc31d7eed478c3d3d2d4d2953,e7c290bf,2018-08-28,2018-08-28 22:30:32,SP,sao paulo,costruction_tools_garden,98.04,delivered
+dbb786f88b6d4e52fe3cb5d771b979d6,dbb786f8,2018-08-28,2018-08-28 21:56:30,SP,osasco,bed_bath_table,161.97,delivered
+3064071cf67a2cc381cd53b13055eac5,3064071c,2018-08-28,2018-08-28 21:56:12,RJ,petropolis,furniture_decor,27.46,delivered
+00b44ba3d7c4a5e9a9ebafef9150781d,00b44ba3,2018-08-28,2018-08-28 21:10:46,SP,santo andre,fashion_bags_accessories,67.58,delivered
+cb9628da43a976b479b45230984a05b8,cb9628da,2018-08-28,2018-08-28 20:49:17,SP,indaiatuba,office_furniture,712.9,delivered
+c8c528189310eaa44a745b8d9d26908b,c8c52818,2018-08-28,2018-08-28 20:05:14,SP,sao paulo,No items,0.0,canceled
+bda15d43b16684fa4eff328a7db33d8b,bda15d43,2018-08-28,2018-08-28 19:44:25,SP,campinas,cool_stuff,128.99,delivered
+d99a07d049ac5c39f6f62edba8d57721,d99a07d0,2018-08-28,2018-08-28 19:32:31,SP,carapicuiba,bed_bath_table,111.62,delivered
+d4fae577806d683110e00e18a5e181be,d4fae577,2018-08-28,2018-08-28 19:32:05,SP,sao paulo,housewares,139.43,delivered
+20db59f6705840a0ce5c76b77487ad03,20db59f6,2018-08-28,2018-08-28 19:31:41,RJ,rio de janeiro,health_beauty,185.82,delivered

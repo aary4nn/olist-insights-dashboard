@@ -1,0 +1,1216 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-10 12:47:35",
+    "database_source": "data/olist_verified.db (read-only mode)",
+    "definitions": {
+      "headline_revenue": "Payment value for delivered orders: SUM(payment_value) from order_payments for order_status = 'delivered'. Pre-aggregated per order to prevent multiplication on multiple payments.",
+      "headline_orders": "COUNT(DISTINCT order_id) for order_status = 'delivered'.",
+      "headline_customers": "COUNT(DISTINCT customer_unique_id) from customers joined to delivered orders. Not calculated by summing monthly distinct customers.",
+      "unpaid_delivered_order_handling": "Order bfbd0f9bdef84302105ad712db648a6c (delivered 2016-09-15) has 3 item rows but no payment record. Handled via LEFT JOIN with pre-aggregated payments (COALESCE payment_value to 0.0) so it contributes 1 order and 1 customer without artificially dropping row counts.",
+      "category_revenue": "SUM(price) from order_items for delivered orders. Represents item price volume, distinct from total payment value which includes freight and payment adjustments.",
+      "category_translation": "LEFT JOIN on product_category_name_translation with COALESCE to original Portuguese name, then 'Unknown'.",
+      "payment_methods_scope": "COUNT(*) payment rows in order_payments (excluding 3 not_defined rows) per PRD specification.",
+      "customer_location_scope": "State revenue/customers and Top Cities are scoped to delivered orders using customer_unique_id.",
+      "repeat_customers_scope": "All registered customers in customers dataset, grouped by customer_unique_id."
+    }
+  },
+  "totals": {
+    "all": {
+      "revenue": 15422461.77,
+      "orders": 96478,
+      "customers": 93358,
+      "aov": 159.85
+    },
+    "2017": {
+      "revenue": 6922900.24,
+      "orders": 43428,
+      "customers": 42136,
+      "aov": 159.41
+    },
+    "2018": {
+      "revenue": 8452975.2,
+      "orders": 52783,
+      "customers": 51612,
+      "aov": 160.15
+    }
+  },
+  "months": [
+    {
+      "y": 2016,
+      "m": 8,
+      "ym": "2016-09",
+      "revenue": 0.0,
+      "orders": 1,
+      "customers": 1
+    },
+    {
+      "y": 2016,
+      "m": 9,
+      "ym": "2016-10",
+      "revenue": 46566.71,
+      "orders": 265,
+      "customers": 262
+    },
+    {
+      "y": 2016,
+      "m": 11,
+      "ym": "2016-12",
+      "revenue": 19.62,
+      "orders": 1,
+      "customers": 1
+    },
+    {
+      "y": 2017,
+      "m": 0,
+      "ym": "2017-01",
+      "revenue": 127545.67,
+      "orders": 750,
+      "customers": 718
+    },
+    {
+      "y": 2017,
+      "m": 1,
+      "ym": "2017-02",
+      "revenue": 271298.65,
+      "orders": 1653,
+      "customers": 1630
+    },
+    {
+      "y": 2017,
+      "m": 2,
+      "ym": "2017-03",
+      "revenue": 414369.39,
+      "orders": 2546,
+      "customers": 2508
+    },
+    {
+      "y": 2017,
+      "m": 3,
+      "ym": "2017-04",
+      "revenue": 390952.18,
+      "orders": 2303,
+      "customers": 2274
+    },
+    {
+      "y": 2017,
+      "m": 4,
+      "ym": "2017-05",
+      "revenue": 567066.73,
+      "orders": 3546,
+      "customers": 3479
+    },
+    {
+      "y": 2017,
+      "m": 5,
+      "ym": "2017-06",
+      "revenue": 490225.6,
+      "orders": 3135,
+      "customers": 3076
+    },
+    {
+      "y": 2017,
+      "m": 6,
+      "ym": "2017-07",
+      "revenue": 566403.93,
+      "orders": 3872,
+      "customers": 3802
+    },
+    {
+      "y": 2017,
+      "m": 7,
+      "ym": "2017-08",
+      "revenue": 646000.61,
+      "orders": 4193,
+      "customers": 4114
+    },
+    {
+      "y": 2017,
+      "m": 8,
+      "ym": "2017-09",
+      "revenue": 701169.99,
+      "orders": 4150,
+      "customers": 4083
+    },
+    {
+      "y": 2017,
+      "m": 9,
+      "ym": "2017-10",
+      "revenue": 751140.27,
+      "orders": 4478,
+      "customers": 4417
+    },
+    {
+      "y": 2017,
+      "m": 10,
+      "ym": "2017-11",
+      "revenue": 1153528.05,
+      "orders": 7289,
+      "customers": 7183
+    },
+    {
+      "y": 2017,
+      "m": 11,
+      "ym": "2017-12",
+      "revenue": 843199.17,
+      "orders": 5513,
+      "customers": 5450
+    },
+    {
+      "y": 2018,
+      "m": 0,
+      "ym": "2018-01",
+      "revenue": 1078606.86,
+      "orders": 7069,
+      "customers": 6974
+    },
+    {
+      "y": 2018,
+      "m": 1,
+      "ym": "2018-02",
+      "revenue": 966510.88,
+      "orders": 6555,
+      "customers": 6400
+    },
+    {
+      "y": 2018,
+      "m": 2,
+      "ym": "2018-03",
+      "revenue": 1120678.0,
+      "orders": 7003,
+      "customers": 6914
+    },
+    {
+      "y": 2018,
+      "m": 3,
+      "ym": "2018-04",
+      "revenue": 1132933.95,
+      "orders": 6798,
+      "customers": 6744
+    },
+    {
+      "y": 2018,
+      "m": 4,
+      "ym": "2018-05",
+      "revenue": 1128836.69,
+      "orders": 6749,
+      "customers": 6693
+    },
+    {
+      "y": 2018,
+      "m": 5,
+      "ym": "2018-06",
+      "revenue": 1012090.68,
+      "orders": 6099,
+      "customers": 6061
+    },
+    {
+      "y": 2018,
+      "m": 6,
+      "ym": "2018-07",
+      "revenue": 1027903.86,
+      "orders": 6159,
+      "customers": 6100
+    },
+    {
+      "y": 2018,
+      "m": 7,
+      "ym": "2018-08",
+      "revenue": 985414.28,
+      "orders": 6351,
+      "customers": 6310
+    }
+  ],
+  "categories": [
+    {
+      "name": "health_beauty",
+      "revenue": 1233131.72,
+      "orders": 8647
+    },
+    {
+      "name": "watches_gifts",
+      "revenue": 1166176.98,
+      "orders": 5495
+    },
+    {
+      "name": "bed_bath_table",
+      "revenue": 1023434.76,
+      "orders": 9272
+    },
+    {
+      "name": "sports_leisure",
+      "revenue": 954852.55,
+      "orders": 7530
+    },
+    {
+      "name": "computers_accessories",
+      "revenue": 888724.61,
+      "orders": 6530
+    },
+    {
+      "name": "furniture_decor",
+      "revenue": 711927.69,
+      "orders": 6307
+    },
+    {
+      "name": "housewares",
+      "revenue": 615628.69,
+      "orders": 5743
+    },
+    {
+      "name": "cool_stuff",
+      "revenue": 610204.1,
+      "orders": 3559
+    },
+    {
+      "name": "auto",
+      "revenue": 578966.65,
+      "orders": 3810
+    },
+    {
+      "name": "toys",
+      "revenue": 471286.48,
+      "orders": 3804
+    }
+  ],
+  "categoryMonthly": [
+    [
+      134.97,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      3439.25,
+      2711.07,
+      478.99,
+      2012.15,
+      669.02,
+      5690.52,
+      1287.07,
+      1046.1,
+      1128.26,
+      4106.5
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      12366.44,
+      8086.52,
+      3804.36,
+      9212.14,
+      3924.14,
+      13036.63,
+      2827.58,
+      6856.87,
+      4820.03,
+      4568.19
+    ],
+    [
+      22059.92,
+      10992.39,
+      15572.13,
+      15629.98,
+      11319.09,
+      19926.41,
+      11295.34,
+      12454.6,
+      12358.78,
+      9353.44
+    ],
+    [
+      25652.45,
+      24892.38,
+      25120.02,
+      25472.89,
+      28078.8,
+      22133.47,
+      12906.96,
+      20583.33,
+      13272.93,
+      12339.57
+    ],
+    [
+      22156.34,
+      23336.09,
+      24092.89,
+      22997.06,
+      18353.46,
+      19211.23,
+      12472.18,
+      20902.39,
+      15149.32,
+      13039.43
+    ],
+    [
+      46340.06,
+      36619.48,
+      32684.6,
+      34101.73,
+      44759.39,
+      22312.54,
+      21374.9,
+      32481.6,
+      17501.25,
+      22179.25
+    ],
+    [
+      31676.81,
+      27337.63,
+      33803.23,
+      32066.93,
+      36193.7,
+      16614.29,
+      22978.21,
+      38109.61,
+      29335.71,
+      15337.55
+    ],
+    [
+      34239.45,
+      33702.42,
+      62786.96,
+      36618.83,
+      38176.22,
+      24028.12,
+      20251.53,
+      36653.46,
+      13886.85,
+      23956.84
+    ],
+    [
+      49030.23,
+      36170.95,
+      56580.63,
+      40624.77,
+      33826.47,
+      33595.89,
+      23427.84,
+      38264.51,
+      18922.61,
+      17675.37
+    ],
+    [
+      50649.16,
+      44748.96,
+      52105.61,
+      48972.11,
+      28040.65,
+      30554.92,
+      19941.56,
+      37547.47,
+      14126.77,
+      29606.83
+    ],
+    [
+      40698.99,
+      64874.63,
+      46007.7,
+      48568.98,
+      42009.38,
+      30009.74,
+      15883.68,
+      44348.23,
+      21419.39,
+      33324.42
+    ],
+    [
+      78274.4,
+      95292.34,
+      87957.63,
+      62686.24,
+      69676.32,
+      62091.27,
+      33872.42,
+      55696.66,
+      34736.49,
+      62611.26
+    ],
+    [
+      60688.75,
+      69556.92,
+      50081.16,
+      58722.48,
+      37428.67,
+      31073.09,
+      25285.96,
+      37515.57,
+      39019.96,
+      55064.56
+    ],
+    [
+      71405.6,
+      73521.24,
+      75408.13,
+      86172.83,
+      80503.87,
+      53798.81,
+      37446.74,
+      38942.41,
+      35855.02,
+      21382.85
+    ],
+    [
+      84576.55,
+      60725.31,
+      60366.29,
+      74540.95,
+      100131.99,
+      38002.36,
+      34877.47,
+      29772.25,
+      41048.51,
+      14203.35
+    ],
+    [
+      84488.57,
+      95661.18,
+      67786.35,
+      81656.96,
+      84708.39,
+      51319.97,
+      35052.12,
+      37791.24,
+      44081.96,
+      22817.55
+    ],
+    [
+      91058.45,
+      88623.07,
+      71379.61,
+      65793.52,
+      57370.9,
+      56217.62,
+      44363.29,
+      35025.41,
+      47989.41,
+      23140.41
+    ],
+    [
+      94534.38,
+      119364.98,
+      71265.07,
+      59209.92,
+      50631.83,
+      53706.45,
+      62824.57,
+      29949.12,
+      40851.44,
+      31538.41
+    ],
+    [
+      106745.72,
+      85027.57,
+      70857.08,
+      44916.01,
+      41806.37,
+      42042.22,
+      55912.61,
+      19316.37,
+      44962.59,
+      21094.95
+    ],
+    [
+      103524.22,
+      95164.79,
+      54405.23,
+      54015.89,
+      41063.31,
+      45393.59,
+      62583.3,
+      21152.01,
+      43466.79,
+      17022.0
+    ],
+    [
+      119391.01,
+      69767.06,
+      60891.09,
+      50860.18,
+      40052.64,
+      41168.55,
+      58763.36,
+      15794.89,
+      45032.58,
+      16923.75
+    ]
+  ],
+  "status": [
+    {
+      "name": "delivered",
+      "count": 96478
+    },
+    {
+      "name": "shipped",
+      "count": 1107
+    },
+    {
+      "name": "canceled",
+      "count": 625
+    },
+    {
+      "name": "unavailable",
+      "count": 609
+    },
+    {
+      "name": "invoiced",
+      "count": 314
+    },
+    {
+      "name": "processing",
+      "count": 301
+    },
+    {
+      "name": "created",
+      "count": 5
+    },
+    {
+      "name": "approved",
+      "count": 2
+    }
+  ],
+  "payments": [
+    {
+      "name": "Credit card",
+      "count": 76795
+    },
+    {
+      "name": "Boleto",
+      "count": 19784
+    },
+    {
+      "name": "Voucher",
+      "count": 5775
+    },
+    {
+      "name": "Debit card",
+      "count": 1529
+    }
+  ],
+  "states": [
+    {
+      "code": "SP",
+      "revenue": 5770266.19,
+      "customers": 39156
+    },
+    {
+      "code": "RJ",
+      "revenue": 2055690.45,
+      "customers": 11917
+    },
+    {
+      "code": "MG",
+      "revenue": 1819277.61,
+      "customers": 11001
+    },
+    {
+      "code": "RS",
+      "revenue": 861802.4,
+      "customers": 5168
+    },
+    {
+      "code": "PR",
+      "revenue": 781919.55,
+      "customers": 4769
+    },
+    {
+      "code": "SC",
+      "revenue": 595208.4,
+      "customers": 3449
+    },
+    {
+      "code": "BA",
+      "revenue": 591270.6,
+      "customers": 3158
+    }
+  ],
+  "repeat": {
+    "newCustomers": 93099,
+    "repeatCustomers": 2997
+  },
+  "cities": [
+    {
+      "name": "sao paulo",
+      "customers": 14528
+    },
+    {
+      "name": "rio de janeiro",
+      "customers": 6361
+    },
+    {
+      "name": "belo horizonte",
+      "customers": 2606
+    },
+    {
+      "name": "brasilia",
+      "customers": 2013
+    }
+  ],
+  "recentOrders": [
+    {
+      "id": "10a045cdf6a5650c21e9cfeb60384c16",
+      "short_id": "10a045cd",
+      "date": "2018-10-17",
+      "timestamp": "2018-10-17 17:30:18",
+      "state": "SP",
+      "city": "sorocaba",
+      "category": "No items",
+      "value": 89.71,
+      "status": "canceled"
+    },
+    {
+      "id": "b059ee4de278302d550a3035c4cdb740",
+      "short_id": "b059ee4d",
+      "date": "2018-10-16",
+      "timestamp": "2018-10-16 20:16:02",
+      "state": "PI",
+      "city": "picos",
+      "category": "No items",
+      "value": 222.03,
+      "status": "canceled"
+    },
+    {
+      "id": "a2ac6dad85cf8af5b0afb510a240fe8c",
+      "short_id": "a2ac6dad",
+      "date": "2018-10-03",
+      "timestamp": "2018-10-03 18:55:29",
+      "state": "SP",
+      "city": "registro",
+      "category": "No items",
+      "value": 197.55,
+      "status": "canceled"
+    },
+    {
+      "id": "616fa7d4871b87832197b2a137a115d2",
+      "short_id": "616fa7d4",
+      "date": "2018-10-01",
+      "timestamp": "2018-10-01 15:30:09",
+      "state": "RJ",
+      "city": "pirai",
+      "category": "No items",
+      "value": 80.38,
+      "status": "canceled"
+    },
+    {
+      "id": "392ed9afd714e3c74767d0c4d3e3f477",
+      "short_id": "392ed9af",
+      "date": "2018-09-29",
+      "timestamp": "2018-09-29 09:13:03",
+      "state": "SP",
+      "city": "guarulhos",
+      "category": "No items",
+      "value": 137.03,
+      "status": "canceled"
+    },
+    {
+      "id": "869997fbe01f39d184956b5c6bccfdbe",
+      "short_id": "869997fb",
+      "date": "2018-09-26",
+      "timestamp": "2018-09-26 08:40:15",
+      "state": "RJ",
+      "city": "petropolis",
+      "category": "No items",
+      "value": 94.63,
+      "status": "canceled"
+    },
+    {
+      "id": "5aac76cf7b07dd06fa4d50bf461d2f40",
+      "short_id": "5aac76cf",
+      "date": "2018-09-25",
+      "timestamp": "2018-09-25 11:59:18",
+      "state": "MG",
+      "city": "belo horizonte",
+      "category": "No items",
+      "value": 221.54,
+      "status": "canceled"
+    },
+    {
+      "id": "ed3efbd3a87bea76c2812c66a0b32219",
+      "short_id": "ed3efbd3",
+      "date": "2018-09-20",
+      "timestamp": "2018-09-20 13:54:16",
+      "state": "MG",
+      "city": "santa luzia",
+      "category": "No items",
+      "value": 191.46,
+      "status": "canceled"
+    },
+    {
+      "id": "bd35b677fd239386e9861d11ae98ab56",
+      "short_id": "bd35b677",
+      "date": "2018-09-17",
+      "timestamp": "2018-09-17 17:21:16",
+      "state": "MG",
+      "city": "belo horizonte",
+      "category": "No items",
+      "value": 84.58,
+      "status": "canceled"
+    },
+    {
+      "id": "ea844c92cf978ea23321fa7fe5871761",
+      "short_id": "ea844c92",
+      "date": "2018-09-13",
+      "timestamp": "2018-09-13 09:56:12",
+      "state": "SC",
+      "city": "mafra",
+      "category": "No items",
+      "value": 414.04,
+      "status": "canceled"
+    },
+    {
+      "id": "1ad22e16129698e1a3cc11e4350d2cb7",
+      "short_id": "1ad22e16",
+      "date": "2018-09-12",
+      "timestamp": "2018-09-12 15:32:16",
+      "state": "MG",
+      "city": "belo horizonte",
+      "category": "No items",
+      "value": 84.58,
+      "status": "canceled"
+    },
+    {
+      "id": "87ae60ef8b08ae0e5f903cacb53a6904",
+      "short_id": "87ae60ef",
+      "date": "2018-09-11",
+      "timestamp": "2018-09-11 16:45:54",
+      "state": "SP",
+      "city": "taubate",
+      "category": "No items",
+      "value": 258.67,
+      "status": "canceled"
+    },
+    {
+      "id": "21a00b08cbeb5716bbb66105e3dbd850",
+      "short_id": "21a00b08",
+      "date": "2018-09-10",
+      "timestamp": "2018-09-10 17:51:25",
+      "state": "RJ",
+      "city": "rio de janeiro",
+      "category": "No items",
+      "value": 51.17,
+      "status": "canceled"
+    },
+    {
+      "id": "a89abace0dcc01eeb267a9660b5ac126",
+      "short_id": "a89abace",
+      "date": "2018-09-06",
+      "timestamp": "2018-09-06 18:45:47",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "No items",
+      "value": 107.13,
+      "status": "canceled"
+    },
+    {
+      "id": "4d59cc2a2e7bb6c0a851725f5888a9b5",
+      "short_id": "4d59cc2a",
+      "date": "2018-09-06",
+      "timestamp": "2018-09-06 14:50:07",
+      "state": "SP",
+      "city": "santana de parnaiba",
+      "category": "No items",
+      "value": 69.46,
+      "status": "canceled"
+    },
+    {
+      "id": "afb61112fb99b07fe17e591c68c0c84c",
+      "short_id": "afb61112",
+      "date": "2018-09-06",
+      "timestamp": "2018-09-06 10:48:12",
+      "state": "SP",
+      "city": "praia grande",
+      "category": "No items",
+      "value": 2266.61,
+      "status": "canceled"
+    },
+    {
+      "id": "cfdfd7862e532c4ec1ed1c6a1b56d320",
+      "short_id": "cfdfd786",
+      "date": "2018-09-03",
+      "timestamp": "2018-09-03 18:45:34",
+      "state": "SP",
+      "city": "registro",
+      "category": "No items",
+      "value": 197.55,
+      "status": "canceled"
+    },
+    {
+      "id": "0d3adebce4bebc1f80a7f36e9833f497",
+      "short_id": "0d3adebc",
+      "date": "2018-09-03",
+      "timestamp": "2018-09-03 18:40:50",
+      "state": "RJ",
+      "city": "petropolis",
+      "category": "No items",
+      "value": 94.63,
+      "status": "canceled"
+    },
+    {
+      "id": "4637ca194b6387e2d538dc89b124b0ee",
+      "short_id": "4637ca19",
+      "date": "2018-09-03",
+      "timestamp": "2018-09-03 14:14:25",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "No items",
+      "value": 0.0,
+      "status": "canceled"
+    },
+    {
+      "id": "54282e97f61c23b78330c15b154c867d",
+      "short_id": "54282e97",
+      "date": "2018-09-03",
+      "timestamp": "2018-09-03 09:06:57",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "kitchen_dining_laundry_garden_furniture",
+      "value": 166.46,
+      "status": "shipped"
+    },
+    {
+      "id": "3a3cddda5a7c27851bd96c3313412840",
+      "short_id": "3a3cddda",
+      "date": "2018-08-31",
+      "timestamp": "2018-08-31 16:13:44",
+      "state": "SP",
+      "city": "santos",
+      "category": "No items",
+      "value": 63.89,
+      "status": "canceled"
+    },
+    {
+      "id": "572c4bbf0f5f85a9b4a2c4fe0c7f04d5",
+      "short_id": "572c4bbf",
+      "date": "2018-08-30",
+      "timestamp": "2018-08-30 15:11:58",
+      "state": "SP",
+      "city": "santana de parnaiba",
+      "category": "No items",
+      "value": 69.46,
+      "status": "canceled"
+    },
+    {
+      "id": "2663ce3526465b7ee9809428adabdc45",
+      "short_id": "2663ce35",
+      "date": "2018-08-30",
+      "timestamp": "2018-08-30 13:07:46",
+      "state": "SP",
+      "city": "presidente prudente",
+      "category": "No items",
+      "value": 71.61,
+      "status": "canceled"
+    },
+    {
+      "id": "bb8edfe0742a6a0279b7dff848289568",
+      "short_id": "bb8edfe0",
+      "date": "2018-08-30",
+      "timestamp": "2018-08-30 10:24:34",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "No items",
+      "value": 72.98,
+      "status": "canceled"
+    },
+    {
+      "id": "0a472c47d928bf4cd8b6a7a30345eeb7",
+      "short_id": "0a472c47",
+      "date": "2018-08-30",
+      "timestamp": "2018-08-30 10:14:00",
+      "state": "SP",
+      "city": "sumare",
+      "category": "No items",
+      "value": 490.99,
+      "status": "canceled"
+    },
+    {
+      "id": "8d4c637f1accf7a88a4555f02741e606",
+      "short_id": "8d4c637f",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 16:27:49",
+      "state": "SP",
+      "city": "campinas",
+      "category": "No items",
+      "value": 66.44,
+      "status": "canceled"
+    },
+    {
+      "id": "35a972d7f8436f405b56e36add1a7140",
+      "short_id": "35a972d7",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 15:00:37",
+      "state": "SP",
+      "city": "limeira",
+      "category": "computers_accessories",
+      "value": 93.75,
+      "status": "delivered"
+    },
+    {
+      "id": "03ef5dedbe7492bdae72eec50764c43f",
+      "short_id": "03ef5ded",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 14:52:00",
+      "state": "SP",
+      "city": "sao caetano do sul",
+      "category": "party_supplies",
+      "value": 33.23,
+      "status": "delivered"
+    },
+    {
+      "id": "168626408cb32af0ffaf76711caae1dc",
+      "short_id": "16862640",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 14:18:28",
+      "state": "MG",
+      "city": "paracatu",
+      "category": "health_beauty",
+      "value": 61.29,
+      "status": "delivered"
+    },
+    {
+      "id": "0b223d92c27432930dfe407c6aea3041",
+      "short_id": "0b223d92",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 14:18:23",
+      "state": "PR",
+      "city": "curitiba",
+      "category": "kitchen_dining_laundry_garden_furniture",
+      "value": 510.96,
+      "status": "delivered"
+    },
+    {
+      "id": "52018484704db3661b98ce838612b507",
+      "short_id": "52018484",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 12:25:59",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "toys",
+      "value": 73.1,
+      "status": "delivered"
+    },
+    {
+      "id": "d03ca98f59480e7e76c71fa83ecd8fb6",
+      "short_id": "d03ca98f",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 11:06:11",
+      "state": "SP",
+      "city": "salto",
+      "category": "food",
+      "value": 119.42,
+      "status": "delivered"
+    },
+    {
+      "id": "d70442bc5e3cb7438da497cc6a210f80",
+      "short_id": "d70442bc",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 10:22:35",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "sports_leisure",
+      "value": 14.29,
+      "status": "delivered"
+    },
+    {
+      "id": "b102b42cde7719ae4b7c0163cf4d7dbe",
+      "short_id": "b102b42c",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 10:15:27",
+      "state": "SP",
+      "city": "mogi das cruzes",
+      "category": "No items",
+      "value": 468.11,
+      "status": "canceled"
+    },
+    {
+      "id": "912859fef5a0bd5059b6d48fa79d121a",
+      "short_id": "912859fe",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 09:48:09",
+      "state": "SP",
+      "city": "sao bernardo do campo",
+      "category": "watches_gifts",
+      "value": 178.25,
+      "status": "delivered"
+    },
+    {
+      "id": "fb393211459aac00af932cd7ab4fa2cc",
+      "short_id": "fb393211",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 09:14:11",
+      "state": "SP",
+      "city": "hortolandia",
+      "category": "watches_gifts",
+      "value": 106.95,
+      "status": "delivered"
+    },
+    {
+      "id": "bee12e8653a04e76786e8891cfb6330a",
+      "short_id": "bee12e86",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 08:46:11",
+      "state": "SP",
+      "city": "sao jose dos campos",
+      "category": "health_beauty",
+      "value": 497.25,
+      "status": "delivered"
+    },
+    {
+      "id": "65fdcb432cb9cfa970e3a3817b39040d",
+      "short_id": "65fdcb43",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 08:44:38",
+      "state": "MG",
+      "city": "belo horizonte",
+      "category": "No items",
+      "value": 84.58,
+      "status": "canceled"
+    },
+    {
+      "id": "c84d88553f9878bf2c7ecda2eb211ece",
+      "short_id": "c84d8855",
+      "date": "2018-08-29",
+      "timestamp": "2018-08-29 08:25:34",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "health_beauty",
+      "value": 74.21,
+      "status": "delivered"
+    },
+    {
+      "id": "4c867c2aac81653679eff07e922441a0",
+      "short_id": "4c867c2a",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 22:51:54",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "consoles_games",
+      "value": 38.36,
+      "status": "delivered"
+    },
+    {
+      "id": "e7c290bfc31d7eed478c3d3d2d4d2953",
+      "short_id": "e7c290bf",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 22:30:32",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "costruction_tools_garden",
+      "value": 98.04,
+      "status": "delivered"
+    },
+    {
+      "id": "dbb786f88b6d4e52fe3cb5d771b979d6",
+      "short_id": "dbb786f8",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 21:56:30",
+      "state": "SP",
+      "city": "osasco",
+      "category": "bed_bath_table",
+      "value": 161.97,
+      "status": "delivered"
+    },
+    {
+      "id": "3064071cf67a2cc381cd53b13055eac5",
+      "short_id": "3064071c",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 21:56:12",
+      "state": "RJ",
+      "city": "petropolis",
+      "category": "furniture_decor",
+      "value": 27.46,
+      "status": "delivered"
+    },
+    {
+      "id": "00b44ba3d7c4a5e9a9ebafef9150781d",
+      "short_id": "00b44ba3",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 21:10:46",
+      "state": "SP",
+      "city": "santo andre",
+      "category": "fashion_bags_accessories",
+      "value": 67.58,
+      "status": "delivered"
+    },
+    {
+      "id": "cb9628da43a976b479b45230984a05b8",
+      "short_id": "cb9628da",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 20:49:17",
+      "state": "SP",
+      "city": "indaiatuba",
+      "category": "office_furniture",
+      "value": 712.9,
+      "status": "delivered"
+    },
+    {
+      "id": "c8c528189310eaa44a745b8d9d26908b",
+      "short_id": "c8c52818",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 20:05:14",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "No items",
+      "value": 0.0,
+      "status": "canceled"
+    },
+    {
+      "id": "bda15d43b16684fa4eff328a7db33d8b",
+      "short_id": "bda15d43",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 19:44:25",
+      "state": "SP",
+      "city": "campinas",
+      "category": "cool_stuff",
+      "value": 128.99,
+      "status": "delivered"
+    },
+    {
+      "id": "d99a07d049ac5c39f6f62edba8d57721",
+      "short_id": "d99a07d0",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 19:32:31",
+      "state": "SP",
+      "city": "carapicuiba",
+      "category": "bed_bath_table",
+      "value": 111.62,
+      "status": "delivered"
+    },
+    {
+      "id": "d4fae577806d683110e00e18a5e181be",
+      "short_id": "d4fae577",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 19:32:05",
+      "state": "SP",
+      "city": "sao paulo",
+      "category": "housewares",
+      "value": 139.43,
+      "status": "delivered"
+    },
+    {
+      "id": "20db59f6705840a0ce5c76b77487ad03",
+      "short_id": "20db59f6",
+      "date": "2018-08-28",
+      "timestamp": "2018-08-28 19:31:41",
+      "state": "RJ",
+      "city": "rio de janeiro",
+      "category": "health_beauty",
+      "value": 185.82,
+      "status": "delivered"
+    }
+  ]
+}
